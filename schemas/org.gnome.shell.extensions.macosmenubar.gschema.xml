@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.macosmenubar"
+          path="/org/gnome/shell/extensions/macosmenubar/">
+    <key name="show-distro-icon" type="b">
+      <default>true</default>
+      <summary>Show distribution logo</summary>
+      <description>Show the detected Linux distribution logo at the start of the menu bar</description>
+    </key>
+    <key name="distro-icon-mode" type="s">
+      <default>'default'</default>
+      <summary>Menu bar icon source</summary>
+      <description>Whether to use the default distribution logo ('default') or a custom uploaded image ('custom')</description>
+    </key>
+    <key name="distro-icon-custom-path" type="s">
+      <default>''</default>
+      <summary>Custom menu bar icon path</summary>
+      <description>File path to a custom image uploaded by the user to replace the default distribution logo</description>
+    </key>
+    <key name="distro-icon-override" type="s">
+      <default>''</default>
+      <summary>Distribution icon override</summary>
+      <description>Icon theme name to use instead of the automatically detected distribution logo (leave empty for auto detection)</description>
+    </key>
+    <key name="show-app-name" type="b">
+      <default>true</default>
+      <summary>Show application name</summary>
+      <description>Show the name of the focused application next to the distribution logo</description>
+    </key>
+    <key name="hide-activities" type="b">
+      <default>true</default>
+      <summary>Hide GNOME Activities button</summary>
+      <description>Hide the GNOME workspace indicator from the left side of the top bar while the menu bar is enabled</description>
+    </key>
+    <key name="show-file-menu" type="b">
+      <default>true</default>
+      <summary>Show File menu</summary>
+      <description>Show the File menu in the menu bar</description>
+    </key>
+    <key name="show-edit-menu" type="b">
+      <default>true</default>
+      <summary>Show Edit menu</summary>
+      <description>Show the Edit menu in the menu bar</description>
+    </key>
+    <key name="show-view-menu" type="b">
+      <default>true</default>
+      <summary>Show View menu</summary>
+      <description>Show the View menu in the menu bar</description>
+    </key>
+    <key name="show-window-menu" type="b">
+      <default>true</default>
+      <summary>Show Window menu</summary>
+      <description>Show the Window menu in the menu bar</description>
+    </key>
+    <key name="show-help-menu" type="b">
+      <default>true</default>
+      <summary>Show Help menu</summary>
+      <description>Show the Help menu in the menu bar</description>
+    </key>
+    <key name="menu-bar-background-color" type="s">
+      <default>'#1c1c1e'</default>
+      <summary>Menu bar background color</summary>
+      <description>Hex color used for the top panel background</description>
+    </key>
+    <key name="menu-bar-opacity" type="i">
+      <default>80</default>
+      <summary>Menu bar opacity</summary>
+      <description>Top panel background opacity percentage (0-100)</description>
+    </key>
+    <key name="menu-bar-font-size" type="i">
+      <default>13</default>
+      <summary>Menu bar font size</summary>
+      <description>Font size in pixels for menu bar labels (9-18)</description>
+    </key>
+  </schema>
+</schemalist>

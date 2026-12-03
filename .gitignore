@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build/
+schemas/gschemas.compiled
+*.zip
+.DS_Store

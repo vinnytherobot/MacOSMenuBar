@@ -1,0 +1,143 @@
+/* Keep the existing top bar readable regardless of the active GNOME theme. */
+#panel.macos-menubar-dark,
+#panel.macos-menubar-dark .panel-button,
+#panel.macos-menubar-dark .panel-status-indicators-box,
+#panel.macos-menubar-dark .clock-display {
+  color: #f5f5f7;
+}
+
+#panel.macos-menubar-light,
+#panel.macos-menubar-light .panel-button,
+#panel.macos-menubar-light .panel-status-indicators-box,
+#panel.macos-menubar-light .clock-display {
+  color: #1d1d1f;
+}
+
+#panel .macos-menubar-button {
+  border: none;
+  border-radius: 6px;
+  padding: 0 8px;
+  margin: 0 1px;
+  background: transparent;
+  transition-duration: 120ms;
+}
+
+#panel.macos-menubar-dark .macos-menubar-button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+#panel.macos-menubar-dark .macos-menubar-button:active,
+#panel.macos-menubar-dark .macos-menubar-button:checked,
+#panel.macos-menubar-dark .macos-menubar-button:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+#panel.macos-menubar-light .macos-menubar-button:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+#panel.macos-menubar-light .macos-menubar-button:active,
+#panel.macos-menubar-light .macos-menubar-button:checked,
+#panel.macos-menubar-light .macos-menubar-button:focus {
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+#panel .macos-menubar-app-button {
+  border-radius: 6px;
+}
+
+.macos-menubar-app {
+  spacing: 16px;
+}
+
+.macos-menubar-app-icon {
+  icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.macos-menubar-label,
+.macos-menubar-app-label,
+.macos-menubar-clock {
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.macos-menubar-label {
+  font-weight: 600;
+}
+
+.macos-menubar-app-label {
+  font-weight: 700;
+}
+
+#panel.macos-menubar-light .macos-menubar-label,
+#panel.macos-menubar-light .macos-menubar-app-label,
+#panel.macos-menubar-light .macos-menubar-clock {
+  text-shadow: none;
+}
+
+#panel .macos-menubar-status-button {
+  -natural-hpadding: 6px;
+  -minimum-hpadding: 4px;
+  padding: 0;
+  margin: 2px 1px;
+}
+
+#panel .macos-menubar-status-button .system-status-icon,
+#panel .macos-menubar-status-button .panel-status-indicators-box,
+#panel .macos-menubar-status-button StBoxLayout {
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+}
+
+#panel .macos-menubar-control-center-button {
+  -natural-hpadding: 7px;
+  -minimum-hpadding: 5px;
+  border-radius: 999px;
+  padding: 0;
+  margin: 2px 1px;
+  background-color: transparent;
+}
+
+#panel.macos-menubar-dark .macos-menubar-control-center-button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+#panel.macos-menubar-dark .macos-menubar-control-center-button:checked,
+#panel.macos-menubar-dark .macos-menubar-control-center-button:active,
+#panel.macos-menubar-dark .macos-menubar-control-center-button:focus {
+  background-color: rgba(120, 185, 255, 0.36);
+}
+
+#panel.macos-menubar-light .macos-menubar-control-center-button:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+#panel.macos-menubar-light .macos-menubar-control-center-button:checked,
+#panel.macos-menubar-light .macos-menubar-control-center-button:active,
+#panel.macos-menubar-light .macos-menubar-control-center-button:focus {
+  background-color: rgba(10, 132, 255, 0.24);
+}
+
+#panel .macos-menubar-clock-button {
+  -natural-hpadding: 7px;
+  -minimum-hpadding: 5px;
+  border-radius: 6px;
+  padding: 0;
+  margin: 2px 4px 2px 1px;
+}
+
+.macos-menubar-menu {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.macos-menubar-menu .popup-menu-item {
+  padding: 7px 16px;
+  border-radius: 6px;
+}
+
+.macos-menubar-menu .popup-menu-item:active,
+.macos-menubar-menu .popup-menu-item:selected {
+  background-color: rgba(255, 255, 255, 0.14);
+}

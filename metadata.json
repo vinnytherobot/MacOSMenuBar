@@ -1,0 +1,9 @@
+{
+  "name": "MacOS Menu Bar",
+  "description": "A macOS-style application menu bar for the GNOME top panel",
+  "uuid": "macos-menu-bar@vinnytherobot.github.io",
+  "shell-version": ["51"],
+  "url": "https://github.com/vinnytherobot/MacOSMenuBar",
+  "version": 1,
+  "settings-schema": "org.gnome.shell.extensions.macosmenubar"
+}
