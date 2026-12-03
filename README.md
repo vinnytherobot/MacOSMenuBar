@@ -28,9 +28,18 @@ Upload any custom image in Preferences to replace the distribution logo while dy
 
 ### Full macOS Desktop Experience
 
-Combine **MacOS Menu Bar** with a macOS-style dock for a cohesive GNOME Shell desktop layout.
+Combine **MacOS Menu Bar** with [**MacOSDock**](#you-might-also-like-macosdock) for a cohesive GNOME Shell desktop layout.
 
 ![MacOS Menu Bar and MacOS Dock Combo](assets/MacOSMenuBar%20and%20MacOSDock%20-%20Combo.png)
+
+## You Might Also Like: MacOSDock
+
+**MacOSDock** is a separate extension, also developed by [vinnytherobot](https://github.com/vinnytherobot). It brings a macOS-style dock with magnification and animations to GNOME Shell. If you enjoy MacOS Menu Bar, you may like it too.
+
+MacOSDock is installed independently and is not required to use MacOS Menu Bar.
+
+- **Install from GNOME Shell Extensions:** [MacOS Dock](https://extensions.gnome.org/extension/10719/macos-dock/)
+- **Source code on GitHub:** [vinnytherobot/MacOSDock](https://github.com/vinnytherobot/MacOSDock)
 
 ## Features
 
