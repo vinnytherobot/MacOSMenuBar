@@ -1,0 +1,439 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the MacOS Menu Bar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MacOS Menu Bar 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/vinnytherobot/MacOSMenuBar/issues\n"
+"POT-Creation-Date: 2026-12-03 15:44-0300\n"
+"PO-Revision-Date: 2026-12-23 00:00-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/prefs.ts:56
+msgid "Bar"
+msgstr "Barra"
+
+#: src/prefs.ts:60
+msgid "Menus"
+msgstr "Menus"
+
+#: src/prefs.ts:64
+msgid "Status"
+msgstr "Status"
+
+#: src/prefs.ts:68
+msgid "Appearance"
+msgstr "Aparência"
+
+#: src/prefs.ts:99
+msgid "Restore the default values for this section"
+msgstr "Restaurar os valores padrão desta seção"
+
+#: src/prefs.ts:102
+msgid "Reset"
+msgstr "Restaurar padrões"
+
+#: src/prefs.ts:115
+msgid "Menu bar identity"
+msgstr "Identidade da barra de menus"
+
+#: src/prefs.ts:116
+msgid "Distribution logo, application name and application menu"
+msgstr "Logotipo da distribuição, nome do aplicativo e menu do aplicativo"
+
+#: src/prefs.ts:121
+msgid "Detected distribution"
+msgstr "Distribuição detectada"
+
+#: src/prefs.ts:127
+msgid "Show distribution logo"
+msgstr "Mostrar logotipo da distribuição"
+
+#: src/prefs.ts:128
+msgid "Replaces the Apple logo with your distribution's logo"
+msgstr "Substitui o logotipo da Apple pelo logotipo da sua distribuição"
+
+#: src/prefs.ts:134
+msgid "Icon source"
+msgstr "Origem do ícone"
+
+#: src/prefs.ts:135
+msgid "Use the detected distribution logo or upload a custom image"
+msgstr "Use o logotipo detectado da distribuição ou envie uma imagem personalizada"
+
+#: src/prefs.ts:136
+msgid "Default (Distribution)"
+msgstr "Padrão (distribuição)"
+
+#: src/prefs.ts:136
+msgid "Custom image"
+msgstr "Imagem personalizada"
+
+#: src/prefs.ts:141
+msgid "Custom icon"
+msgstr "Ícone personalizado"
+
+#: src/prefs.ts:157
+msgid "Choose…"
+msgstr "Escolher…"
+
+#: src/prefs.ts:162
+msgid "Reset to default"
+msgstr "Restaurar padrão"
+
+#: src/prefs.ts:172
+msgid "Icon override"
+msgstr "Substituir ícone"
+
+#: src/prefs.ts:197
+msgid "No image selected (using default icon)"
+msgstr "Nenhuma imagem selecionada (usando ícone padrão)"
+
+#: src/prefs.ts:214
+msgid "Choose Custom Menu Bar Icon"
+msgstr "Escolher ícone personalizado da barra de menus"
+
+#: src/prefs.ts:218
+msgid "Images"
+msgstr "Imagens"
+
+#: src/prefs.ts:294
+msgid "Show application name"
+msgstr "Mostrar nome do aplicativo"
+
+#: src/prefs.ts:295
+msgid "Show the name of the focused application next to the logo"
+msgstr "Mostrar o nome do aplicativo em foco ao lado do logotipo"
+
+#: src/prefs.ts:301
+msgid "Show application menu"
+msgstr "Mostrar menu do aplicativo"
+
+#: src/prefs.ts:302
+msgid "Keep the application and system menu accessible"
+msgstr "Manter o menu do aplicativo e do sistema acessível"
+
+#: src/prefs.ts:309
+msgid "Reset bar settings"
+msgstr "Redefinir configurações da barra"
+
+#: src/prefs.ts:324
+msgid "Top-level menus"
+msgstr "Menus principais"
+
+#: src/prefs.ts:325
+msgid "Choose which menus appear in the bar"
+msgstr "Escolha quais menus aparecem na barra"
+
+#: src/prefs.ts:332
+msgid "File"
+msgstr "Arquivo"
+
+#: src/prefs.ts:333
+msgid "New windows, close and quit"
+msgstr "Novas janelas, fechar e encerrar"
+
+#: src/prefs.ts:337
+msgid "Edit"
+msgstr "Editar"
+
+#: src/prefs.ts:338
+msgid "Undo, redo, clipboard, select all and find"
+msgstr "Desfazer, refazer, área de transferência, selecionar tudo e localizar"
+
+#: src/prefs.ts:342
+msgid "View"
+msgstr "Ver"
+
+#: src/prefs.ts:343
+msgid "Fullscreen, maximize and always on top"
+msgstr "Tela cheia, maximizar e sempre no topo"
+
+#: src/prefs.ts:347
+msgid "Window"
+msgstr "Janela"
+
+#: src/prefs.ts:348
+msgid "Application windows, minimize, workspace and monitor"
+msgstr "Janelas do aplicativo, minimizar, área de trabalho e monitor"
+
+#: src/prefs.ts:352
+msgid "Help"
+msgstr "Ajuda"
+
+#: src/prefs.ts:353
+msgid "GNOME help and keyboard shortcuts"
+msgstr "Ajuda do GNOME e atalhos de teclado"
+
+#: src/prefs.ts:365
+msgid "Reset menu visibility"
+msgstr "Redefinir visibilidade dos menus"
+
+#: src/prefs.ts:370
+msgid "Top bar behavior"
+msgstr "Comportamento da barra superior"
+
+#: src/prefs.ts:371
+msgid "Integrate the menu bar with the rest of the GNOME top bar"
+msgstr "Integre a barra de menus ao restante da barra superior do GNOME"
+
+#: src/prefs.ts:376
+msgid "Hide Activities button"
+msgstr "Ocultar botão Atividades"
+
+#: src/prefs.ts:377
+msgid "Remove GNOME's workspace indicator from the left side of the bar"
+msgstr "Remover o indicador de área de trabalho do GNOME do lado esquerdo da barra"
+
+#: src/prefs.ts:383
+msgid "Status area"
+msgstr "Área de status"
+
+#: src/prefs.ts:387
+msgid "GNOME status integration"
+msgstr "Integração com o status do GNOME"
+
+#: src/prefs.ts:389
+msgid ""
+"Battery percentage follows GNOME's Show Battery Percentage setting. Search "
+"and Control Center reflect their active state."
+msgstr "A porcentagem da bateria segue a configuração Mostrar porcentagem da bateria do GNOME. Pesquisar e a Central de Controle refletem seu estado ativo."
+
+#: src/prefs.ts:399
+msgid "Reset status settings"
+msgstr "Redefinir configurações de status"
+
+#: src/prefs.ts:402
+msgid "Top bar appearance"
+msgstr "Aparência da barra superior"
+
+#: src/prefs.ts:403
+msgid "Theme, colours, opacity, typography and icon size"
+msgstr "Tema, cores, opacidade, tipografia e tamanho do ícone"
+
+#: src/prefs.ts:408
+msgid "Theme"
+msgstr "Tema"
+
+#: src/prefs.ts:409
+msgid "Follow GNOME's light/dark preference or force a palette"
+msgstr "Seguir a preferência claro/escuro do GNOME ou forçar uma paleta"
+
+#: src/prefs.ts:410
+msgid "Custom colour"
+msgstr "Cor personalizada"
+
+#: src/prefs.ts:410
+msgid "Follow GNOME"
+msgstr "Seguir o GNOME"
+
+#: src/prefs.ts:410
+msgid "Light"
+msgstr "Claro"
+
+#: src/prefs.ts:410
+msgid "Dark"
+msgstr "Escuro"
+
+#: src/prefs.ts:415
+msgid "Background colour"
+msgstr "Cor de fundo"
+
+#: src/prefs.ts:421
+msgid "Menu Bar Background Colour"
+msgstr "Cor de fundo da barra de menus"
+
+#: src/prefs.ts:433
+msgid "Background opacity"
+msgstr "Opacidade do fundo"
+
+#: src/prefs.ts:434
+msgid "Top bar background opacity (0-100%)"
+msgstr "Opacidade do fundo da barra superior (0–100%)"
+
+#: src/prefs.ts:447
+msgid "Font size"
+msgstr "Tamanho da fonte"
+
+#: src/prefs.ts:448
+msgid "Menu bar label size in pixels"
+msgstr "Tamanho dos rótulos da barra de menus em pixels"
+
+#: src/prefs.ts:461
+msgid "Icon size"
+msgstr "Tamanho do ícone"
+
+#: src/prefs.ts:462
+msgid "Distribution logo and status icon size in pixels"
+msgstr "Tamanho do logotipo da distribuição e dos ícones de status em pixels"
+
+#: src/prefs.ts:483
+msgid "Only used with the Custom colour theme"
+msgstr "Usado apenas com o tema Cor personalizada"
+
+#: src/prefs.ts:506
+msgid "Reset appearance"
+msgstr "Redefinir aparência"
+
+#: src/lib/menuBar.ts:244 src/lib/menuBar.ts:247 src/lib/menuBar.ts:430
+#: src/lib/menuBar.ts:431
+msgid "Application menu"
+msgstr "Menu do aplicativo"
+
+#: src/lib/menuBar.ts:265 src/lib/menuBar.ts:426
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+#: src/lib/menus.ts:127 src/lib/menus.ts:167
+msgid "New Window"
+msgstr "Nova janela"
+
+#: src/lib/menus.ts:144 src/lib/menus.ts:179
+#, javascript-format
+msgid "Quit %s"
+msgstr "Encerrar %s"
+
+#: src/lib/menus.ts:153
+msgid "System Settings"
+msgstr "Configurações do sistema"
+
+#: src/lib/menus.ts:154
+msgid "Extensions"
+msgstr "Extensões"
+
+#: src/lib/menus.ts:157
+msgid "Lock Screen"
+msgstr "Bloquear tela"
+
+#: src/lib/menus.ts:158
+msgid "Log Out…"
+msgstr "Sair…"
+
+#: src/lib/menus.ts:159
+msgid "Restart…"
+msgstr "Reiniciar…"
+
+#: src/lib/menus.ts:160
+msgid "Power Off…"
+msgstr "Desligar…"
+
+#: src/lib/menus.ts:172 src/lib/menus.ts:357
+msgid "Close Window"
+msgstr "Fechar janela"
+
+#: src/lib/menus.ts:179
+msgid "Application"
+msgstr "Aplicativo"
+
+#: src/lib/menus.ts:195
+msgid "Undo"
+msgstr "Desfazer"
+
+#: src/lib/menus.ts:199
+msgid "Redo"
+msgstr "Refazer"
+
+#: src/lib/menus.ts:205
+msgid "Cut"
+msgstr "Recortar"
+
+#: src/lib/menus.ts:209
+msgid "Copy"
+msgstr "Copiar"
+
+#: src/lib/menus.ts:213
+msgid "Paste"
+msgstr "Colar"
+
+#: src/lib/menus.ts:217
+msgid "Select All"
+msgstr "Selecionar tudo"
+
+#: src/lib/menus.ts:223
+msgid "Find"
+msgstr "Localizar"
+
+#: src/lib/menus.ts:238
+msgid "Exit Fullscreen"
+msgstr "Sair da tela cheia"
+
+#: src/lib/menus.ts:238
+msgid "Enter Fullscreen"
+msgstr "Tela cheia"
+
+#: src/lib/menus.ts:249
+msgid "Restore"
+msgstr "Restaurar"
+
+#: src/lib/menus.ts:249
+msgid "Maximize"
+msgstr "Maximizar"
+
+#: src/lib/menus.ts:260
+msgid "Unset Always on Top"
+msgstr "Desativar sempre no topo"
+
+#: src/lib/menus.ts:260
+msgid "Always on Top"
+msgstr "Sempre no topo"
+
+#: src/lib/menus.ts:300
+msgid "Untitled Window"
+msgstr "Janela sem título"
+
+#: src/lib/menus.ts:323
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: src/lib/menus.ts:330
+msgid "Move to Workspace Left"
+msgstr "Mover para a área de trabalho à esquerda"
+
+#: src/lib/menus.ts:339
+msgid "Move to Workspace Right"
+msgstr "Mover para a área de trabalho à direita"
+
+#: src/lib/menus.ts:349
+msgid "Move to Next Monitor"
+msgstr "Mover para o próximo monitor"
+
+#: src/lib/menus.ts:364
+msgid "GNOME Help"
+msgstr "Ajuda do GNOME"
+
+#: src/lib/menus.ts:365
+msgid "Keyboard Shortcuts"
+msgstr "Atalhos de teclado"
+
+#: src/lib/statusArea.ts:262 src/lib/statusArea.ts:271
+msgid "Control Center"
+msgstr "Central de Controle"
+
+#: src/lib/statusArea.ts:268
+msgid "Control Center (open)"
+msgstr "Central de Controle (aberto)"
+
+#: src/lib/statusArea.ts:292 src/lib/statusArea.ts:398
+#: src/lib/statusArea.ts:399
+msgid "Battery"
+msgstr "Bateria"
+
+#: src/lib/statusArea.ts:313
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/lib/statusArea.ts:328 src/lib/statusArea.ts:437
+msgid "Search"
+msgstr "Pesquisar"
+
+#: src/lib/statusArea.ts:434
+msgid "Search (active)"
+msgstr "Pesquisar (ativo)"

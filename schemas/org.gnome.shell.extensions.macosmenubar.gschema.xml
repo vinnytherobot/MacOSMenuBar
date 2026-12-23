@@ -11,6 +11,10 @@
       <default>'default'</default>
       <summary>Menu bar icon source</summary>
       <description>Whether to use the default distribution logo ('default') or a custom uploaded image ('custom')</description>
+      <choices>
+        <choice value='default'/>
+        <choice value='custom'/>
+      </choices>
     </key>
     <key name="distro-icon-custom-path" type="s">
       <default>''</default>
@@ -26,6 +30,11 @@
       <default>true</default>
       <summary>Show application name</summary>
       <description>Show the name of the focused application next to the distribution logo</description>
+    </key>
+    <key name="show-app-menu" type="b">
+      <default>true</default>
+      <summary>Show application menu</summary>
+      <description>Show the application menu button at the start of the bar (contains application actions and system actions)</description>
     </key>
     <key name="hide-activities" type="b">
       <default>true</default>
@@ -66,11 +75,30 @@
       <default>80</default>
       <summary>Menu bar opacity</summary>
       <description>Top panel background opacity percentage (0-100)</description>
+      <range min="0" max="100"/>
+    </key>
+    <key name="menu-bar-theme" type="s">
+      <default>'custom'</default>
+      <summary>Menu bar theme</summary>
+      <description>Appearance mode: 'custom' uses the configured background color, 'auto' follows the GNOME color scheme, or 'light'/'dark' force a palette</description>
+      <choices>
+        <choice value='custom'/>
+        <choice value='auto'/>
+        <choice value='light'/>
+        <choice value='dark'/>
+      </choices>
     </key>
     <key name="menu-bar-font-size" type="i">
       <default>13</default>
       <summary>Menu bar font size</summary>
       <description>Font size in pixels for menu bar labels (9-18)</description>
+      <range min="9" max="18"/>
+    </key>
+    <key name="menu-bar-icon-size" type="i">
+      <default>16</default>
+      <summary>Menu bar icon size</summary>
+      <description>Size in pixels for the distribution logo and status icons (12-28)</description>
+      <range min="12" max="28"/>
     </key>
   </schema>
 </schemalist>

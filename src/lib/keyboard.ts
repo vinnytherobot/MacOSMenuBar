@@ -1,24 +1,37 @@
 import Clutter from "gi://Clutter";
 import GLib from "gi://GLib";
 
+type VirtualKeyboard = InstanceType<typeof Clutter.VirtualInputDevice>;
+
 /**
  * Injects keyboard shortcuts into the focused application through a virtual
  * Clutter keyboard device. GNOME Shell runs inside the user session, so the
  * device lands on the same seat the user is typing on.
  *
- * Some environments (notably X11) may not support virtual devices. Creation
- * is therefore guarded and `available` reports whether shortcuts can be used.
+ * Creation is lazy: the device is only instantiated when a shortcut is
+ * actually needed (for example when the Edit menu is opened). Some
+ * environments (notably X11) may not support virtual devices, so failures are
+ * caught and `available` reports whether shortcuts can be used.
  */
 export class KeyboardInjector {
-  private _device: InstanceType<typeof Clutter.VirtualInputDevice> | null = null;
+  private _device: VirtualKeyboard | null = null;
+  private _failed = false;
+  private _disposed = false;
 
-  start(): void {
+  start(): boolean {
+    if (this._disposed) return false;
+    if (this._device) return true;
+    if (this._failed) return false;
+
     try {
-      const seat = Clutter.get_default_backend().get_default_seat();
+      const seat = global.stage.context.get_backend().get_default_seat();
       this._device = seat.create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
+      return true;
     } catch (error) {
       this._device = null;
+      this._failed = true;
       console.warn(`macOS Menu Bar: virtual keyboard unavailable: ${error}`);
+      return false;
     }
   }
 
@@ -26,19 +39,48 @@ export class KeyboardInjector {
     return this._device !== null;
   }
 
-  sendControl(keyval: number): void {
-    if (!this._device) return;
-
+  /**
+   * Sends a key combination. Modifiers are pressed in order, then the key is
+   * pressed and released, and modifiers are released in reverse order.
+   */
+  sendShortcut(modifiers: readonly number[], keyval: number): boolean {
+    if (!this._device && !this.start()) return false;
     const device = this._device;
-    const now = GLib.get_monotonic_time();
+    if (!device) return false;
 
-    device.notify_keyval(now, Clutter.KEY_Control_L, Clutter.KeyState.PRESSED);
-    device.notify_keyval(now + 1000, keyval, Clutter.KeyState.PRESSED);
-    device.notify_keyval(now + 2000, keyval, Clutter.KeyState.RELEASED);
-    device.notify_keyval(now + 3000, Clutter.KEY_Control_L, Clutter.KeyState.RELEASED);
+    try {
+      const startTime = GLib.get_monotonic_time();
+      const events: [number, Clutter.KeyState][] = [];
+      for (const modifier of modifiers) {
+        events.push([modifier, Clutter.KeyState.PRESSED]);
+      }
+      events.push([keyval, Clutter.KeyState.PRESSED]);
+      events.push([keyval, Clutter.KeyState.RELEASED]);
+      for (let index = modifiers.length - 1; index >= 0; index--) {
+        events.push([modifiers[index], Clutter.KeyState.RELEASED]);
+      }
+
+      events.forEach(([symbol, state], index) => {
+        device.notify_keyval(startTime + index * 1000, symbol, state);
+      });
+      return true;
+    } catch (error) {
+      this._device = null;
+      this._failed = true;
+      console.warn(`macOS Menu Bar: failed to inject shortcut: ${error}`);
+      return false;
+    }
+  }
+
+  sendControl(keyval: number): void {
+    this.sendShortcut([Clutter.KEY_Control_L], keyval);
   }
 
   stop(): void {
+    // VirtualInputDevice has no public destroy API; drop our reference and
+    // prevent the injector from being reused after the extension is disabled.
     this._device = null;
+    this._disposed = true;
+    this._failed = false;
   }
 }

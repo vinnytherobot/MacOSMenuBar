@@ -19,7 +19,22 @@
   padding: 0 8px;
   margin: 0 1px;
   background: transparent;
+  box-shadow: none;
   transition-duration: 120ms;
+}
+
+/* Override the Shell theme's focus/hover/active inset shadows and make sure
+ * keyboard focus left on a panel button after closing a menu/overview does
+ * not look like a pressed button. */
+#panel.macos-menubar-dark .macos-menubar-button:hover,
+#panel.macos-menubar-dark .macos-menubar-button:focus,
+#panel.macos-menubar-dark .macos-menubar-button:active,
+#panel.macos-menubar-dark .macos-menubar-button:checked,
+#panel.macos-menubar-light .macos-menubar-button:hover,
+#panel.macos-menubar-light .macos-menubar-button:focus,
+#panel.macos-menubar-light .macos-menubar-button:active,
+#panel.macos-menubar-light .macos-menubar-button:checked {
+  box-shadow: none;
 }
 
 #panel.macos-menubar-dark .macos-menubar-button:hover {
@@ -27,8 +42,7 @@
 }
 
 #panel.macos-menubar-dark .macos-menubar-button:active,
-#panel.macos-menubar-dark .macos-menubar-button:checked,
-#panel.macos-menubar-dark .macos-menubar-button:focus {
+#panel.macos-menubar-dark .macos-menubar-button:checked {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -37,8 +51,7 @@
 }
 
 #panel.macos-menubar-light .macos-menubar-button:active,
-#panel.macos-menubar-light .macos-menubar-button:checked,
-#panel.macos-menubar-light .macos-menubar-button:focus {
+#panel.macos-menubar-light .macos-menubar-button:checked {
   background-color: rgba(0, 0, 0, 0.14);
 }
 
@@ -103,10 +116,15 @@
   background-color: rgba(255, 255, 255, 0.12);
 }
 
+#panel.macos-menubar-dark .macos-menubar-control-center-button:focus,
+#panel.macos-menubar-light .macos-menubar-control-center-button:focus {
+  box-shadow: none;
+}
+
 #panel.macos-menubar-dark .macos-menubar-control-center-button:checked,
-#panel.macos-menubar-dark .macos-menubar-control-center-button:active,
-#panel.macos-menubar-dark .macos-menubar-control-center-button:focus {
+#panel.macos-menubar-dark .macos-menubar-control-center-button:active {
   background-color: rgba(120, 185, 255, 0.36);
+  box-shadow: none;
 }
 
 #panel.macos-menubar-light .macos-menubar-control-center-button:hover {
@@ -114,8 +132,16 @@
 }
 
 #panel.macos-menubar-light .macos-menubar-control-center-button:checked,
-#panel.macos-menubar-light .macos-menubar-control-center-button:active,
-#panel.macos-menubar-light .macos-menubar-control-center-button:focus {
+#panel.macos-menubar-light .macos-menubar-control-center-button:active {
+  background-color: rgba(10, 132, 255, 0.24);
+  box-shadow: none;
+}
+
+#panel.macos-menubar-dark .macos-menubar-search-button:checked {
+  background-color: rgba(120, 185, 255, 0.36);
+}
+
+#panel.macos-menubar-light .macos-menubar-search-button:checked {
   background-color: rgba(10, 132, 255, 0.24);
 }
 
@@ -127,7 +153,7 @@
   margin: 2px 4px 2px 1px;
 }
 
-.macos-menubar-menu {
+.macos-menubar-menu .popup-menu-content {
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
@@ -137,7 +163,60 @@
   border-radius: 6px;
 }
 
-.macos-menubar-menu .popup-menu-item:active,
-.macos-menubar-menu .popup-menu-item:selected {
-  background-color: rgba(255, 255, 255, 0.14);
+.macos-menubar-menu .macos-menubar-shortcut {
+  margin-left: 24px;
+  opacity: 0.65;
+  font-size: 0.9em;
+}
+
+.macos-menubar-menu.macos-menubar-menu-dark .popup-menu-content {
+  background-color: rgba(44, 44, 46, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5f5f7;
+}
+
+.macos-menubar-menu.macos-menubar-menu-dark .popup-menu-item {
+  color: #f5f5f7;
+}
+
+.macos-menubar-menu.macos-menubar-menu-dark .popup-menu-item:hover,
+.macos-menubar-menu.macos-menubar-menu-dark .popup-menu-item:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.macos-menubar-menu.macos-menubar-menu-dark .popup-menu-item:active,
+.macos-menubar-menu.macos-menubar-menu-dark .popup-menu-item:selected,
+.macos-menubar-menu.macos-menubar-menu-dark .popup-menu-item:checked {
+  background-color: rgba(10, 132, 255, 0.88);
+  color: #ffffff;
+}
+
+.macos-menubar-menu.macos-menubar-menu-dark .popup-separator-menu-item-separator {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.macos-menubar-menu.macos-menubar-menu-light .popup-menu-content {
+  background-color: rgba(245, 245, 247, 0.97);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #1d1d1f;
+}
+
+.macos-menubar-menu.macos-menubar-menu-light .popup-menu-item {
+  color: #1d1d1f;
+}
+
+.macos-menubar-menu.macos-menubar-menu-light .popup-menu-item:hover,
+.macos-menubar-menu.macos-menubar-menu-light .popup-menu-item:focus {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.macos-menubar-menu.macos-menubar-menu-light .popup-menu-item:active,
+.macos-menubar-menu.macos-menubar-menu-light .popup-menu-item:selected,
+.macos-menubar-menu.macos-menubar-menu-light .popup-menu-item:checked {
+  background-color: rgba(10, 132, 255, 0.88);
+  color: #ffffff;
+}
+
+.macos-menubar-menu.macos-menubar-menu-light .popup-separator-menu-item-separator {
+  background-color: rgba(0, 0, 0, 0.12);
 }
