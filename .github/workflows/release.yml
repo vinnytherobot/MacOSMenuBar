@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,27 +18,32 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
+
+      - name: Install build and packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext libglib2.0-bin zip unzip
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build extension
-        run: |
-          npm run build
-          glib-compile-schemas schemas/
+      - name: Validate release version and tag
+        run: node scripts/validate-release.mjs "${GITHUB_REF_NAME}"
 
-      - name: Create extension zip
+      - name: Lint and test
         run: |
-          UUID=$(node -e "const m = require('./metadata.json'); console.log(m.uuid)")
-          VERSION=$(node -p "require('./package.json').version")
-          cp metadata.json dist/
-          cp stylesheet.css dist/
-          mkdir -p dist/schemas
-          cp schemas/*.gschema.xml dist/schemas/
-          rm -f dist/schemas/gschemas.compiled
-          cd dist && zip -r "../${UUID}.v${VERSION}.zip" . -x '*.map' -x 'schemas/gschemas.compiled'
+          npm run lint
+          npm test
+
+      - name: Build package
+        run: make zip
+
+      - name: Verify package contents
+        run: |
+          ZIP_FILE="macos-menu-bar@vinnytherobot.github.io.v$(node -p "require('./package.json').version").zip"
+          node scripts/validate-package.mjs "${ZIP_FILE}"
 
       - name: Upload zip to release
         uses: softprops/action-gh-release@v2

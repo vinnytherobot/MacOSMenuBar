@@ -30,9 +30,13 @@
 
 - [ ] `npm run build` passes
 - [ ] `npm run lint` passes
-- [ ] Extension loads correctly in GNOME Shell
+- [ ] `npm test` passes
+- [ ] `make build` compiles TypeScript, the GSettings schema and locale catalogs
+- [ ] `make zip` succeeds and package validation passes
+- [ ] Extension loads correctly in GNOME Shell 51 (Wayland and/or X11)
 - [ ] Preferences window opens and settings work
-- [ ] Menu bar and right status area behavior verified
+- [ ] Menu bar, right status area, `disable()` restoration and re-enable behavior verified
+- [ ] Documentation and translations (`po/pt_BR.po`) updated when needed
 
 ## Screenshots (if applicable)
 
