@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "./.test-dist",
+    "rootDir": ".",
+    "sourceMap": false,
+    "strict": true,
+    "skipLibCheck": true,
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["tests/**/*.ts"],
+  "files": ["tests/node-shims.d.ts"]
+}
