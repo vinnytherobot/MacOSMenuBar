@@ -27,24 +27,61 @@ By participating in this project, you agree to maintain a respectful and inclusi
 2. Create a feature branch from `main`
 3. Make your changes following the coding standards
 4. Test your changes thoroughly
-5. Submit a pull request
+5. Fill out the pull request template completely
+6. Submit a pull request
 
 ## Development Setup
+
+Requirements: Node.js 20+, npm, `glib-compile-schemas`, gettext (`xgettext`, `msgfmt`), and `zip`/`unzip`.
 
 ```bash
 git clone https://github.com/vinnytherobot/MacOSMenuBar.git
 cd MacOSMenuBar
-npm install
+npm ci
 npm run build
+npm run lint
+npm test
+make build
 ```
+
+## Project Structure
+
+- `src/extension.ts` — extension lifecycle (`enable()` / `disable()`)
+- `src/prefs.ts` — GTK4/Adwaita preferences UI
+- `src/lib/menuBar.ts` — orchestrator for panel buttons, appearance and context refresh
+- `src/lib/menus.ts` — App/File/Edit/View/Window/Help menu builders
+- `src/lib/statusArea.ts` — right status area, Activities hiding and Quick Settings integration
+- `src/lib/macClock.ts` — macOS clock and date menu relocation
+- `src/lib/shellInternals.ts` — typed, feature-detected access to GNOME Shell 51 internals
+- `src/lib/appearance.ts`, `clock.ts`, `visibility.ts`, `distroData.ts`, `distro.ts` — shared and pure logic
+- `src/lib/keyboard.ts`, `systemActions.ts`, `signalManager.ts` — keyboard injection, session actions and signal cleanup
+- `tests/` — unit tests using `node:test`
 
 ## Coding Standards
 
 - Use TypeScript with strict type checking
 - Follow the Biome formatting and lint rules (`npm run lint`)
+- Keep GNOME Shell internals isolated in `shellInternals.ts` (or feature-detected locally) and always restore modified Shell actors/styles/signals in `disable()`
+- Give every timer, signal, actor, style class and reparented indicator an explicit cleanup path
 - Add comments only when necessary for clarity
 - Keep functions focused and concise
 - Write descriptive commit messages
+
+## Translations
+
+- Use the extension/preferences gettext functions for all visible text.
+- Update `po/pt_BR.po` (and the `po/macos-menu-bar.pot` template when strings change).
+- `make build` compiles `po/*.po` into `dist/locale/` with `msgfmt --check`.
+
+## Versioning
+
+- `package.json` versions follow SemVer (`MAJOR.MINOR.PATCH`).
+- `metadata.json` `version` is an integer equal to the major version of `package.json`.
+- Release tags use `v<package.json version>`; `npm run validate:release` and `make zip` enforce these rules.
+
+## Schema Changes
+
+When changing `schemas/org.gnome.shell.extensions.macosmenubar.gschema.xml`, run `make build` (or `glib-compile-schemas`) to verify the schema compiles. Numeric bounds and enum values should be validated in the schema and in code.
 
 ## Commit Messages
 
@@ -62,9 +99,9 @@ Use conventional commit messages:
 
 ## Pull Request Process
 
-1. Update documentation if needed
-2. Ensure `npm run build` and `npm run lint` pass without errors
-3. Fill out the pull request template completely
+1. Update documentation (`README.md`, `AGENTS.md` when architecture changes) if needed
+2. Ensure `npm run build`, `npm run lint`, `npm test`, `make build`, and `make zip` pass
+3. Fill out the pull request template completely, including the type-of-change checkbox and QA checklist
 4. Request a review from maintainers
 5. Address review feedback promptly
 
@@ -74,8 +111,11 @@ Before submitting:
 
 1. Run `npm run build` to verify no TypeScript errors
 2. Run `npm run lint` to verify Biome checks pass
-3. Install and test the extension in GNOME Shell (`make install`)
-4. Verify all settings work correctly in the preferences window
+3. Run `npm test` to verify pure logic tests pass
+4. Run `make build` to verify schema and locale compilation
+5. Run `make zip` to verify packaging and package validation
+6. Install and test the extension in GNOME Shell 51 (`make install`)
+7. Verify settings and lifecycle: enable, change settings/pages, reset sections, disable and re-enable the extension, and restart GNOME Shell
 
 ## Questions?
 
