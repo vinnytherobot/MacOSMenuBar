@@ -6,22 +6,29 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc --watch",
-    "clean": "rm -rf dist",
-    "lint": "biome check src/",
-    "lint:fix": "biome check --write src/",
-    "format": "biome format --write src/"
+    "clean": "rm -rf dist .test-dist",
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/tests/*.test.js",
+    "test:build": "tsc -p tsconfig.test.json",
+    "lint": "biome check src/ tests/",
+    "lint:fix": "biome check --write src/ tests/",
+    "format": "biome format --write src/ tests/",
+    "validate:release": "node scripts/validate-release.mjs",
+    "validate:package": "node scripts/validate-package.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.8",
     "typescript": "^5.7.0"
   },
   "dependencies": {
+    "@girs/atk-1.0": "^5.6.0",
     "@girs/clutter-51": "^5.6.0",
+    "@girs/gdk-4.0": "^5.6.0",
     "@girs/gio-2.0": "^5.6.0",
     "@girs/gjs": "^5.6.0",
     "@girs/glib-2.0": "^5.6.0",
     "@girs/gnome-shell": "^51.0.1",
     "@girs/meta-51": "^5.6.0",
+    "@girs/pango-1.0": "^5.6.0",
     "@girs/shell-51": "^5.6.0",
     "@girs/st-51": "^5.6.0"
   }

@@ -6,7 +6,7 @@ export default class MacosMenuBarExtension extends Extension {
 
   enable(): void {
     this._menuBar = new MenuBar();
-    this._menuBar.enable(this.getSettings());
+    this._menuBar.enable(this.getSettings(), this.gettext.bind(this));
   }
 
   disable(): void {
